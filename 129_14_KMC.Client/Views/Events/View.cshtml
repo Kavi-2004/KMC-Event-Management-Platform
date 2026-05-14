@@ -1,0 +1,384 @@
+﻿@model IEnumerable<_129_14_KMC.API.Models.Event>
+@{
+    ViewBag.Title = "Events Explorer | KMC Hub";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            --surface-bg: #f8fafc;
+            --footer-bg: #020617;
+            --brand-success: #10b981;
+            --secondary: #64748b;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--surface-bg);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content {
+            flex: 1 0 auto;
+            padding-bottom: 60px;
+        }
+
+        .btn-back-hub {
+            color: var(--secondary);
+            font-weight: 700;
+            text-decoration: none !important;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .btn-back-hub:hover {
+                color: var(--primary);
+                transform: translateX(-5px);
+            }
+
+        .btn-add-event {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white !important;
+            padding: 12px 25px;
+            border-radius: 18px;
+            font-weight: 800;
+            text-decoration: none !important;
+            box-shadow: 0 10px 20px rgba(217, 119, 6, 0.2);
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mode-badge {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            font-weight: 800;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+        }
+
+        .event-card-modern {
+            background: white;
+            border-radius: 25px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+            height: 100%;
+        }
+
+            .event-card-modern:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.1);
+                border-color: var(--primary);
+            }
+
+        .img-side {
+            width: 100%;
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .img-side img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: 0.6s;
+            }
+
+        .event-card-modern:hover .img-side img {
+            transform: scale(1.1);
+        }
+
+        .date-pill {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 8px 12px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: 800;
+            z-index: 5;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .info-side {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .event-title-link {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .meta-flex {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 15px;
+        }
+
+            .meta-flex i {
+                color: var(--primary);
+                width: 18px;
+            }
+
+        .btn-main-reg {
+            background: var(--primary-gradient);
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none !important;
+            transition: 0.3s;
+            display: inline-block;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .tool-link {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1f5f9;
+            color: var(--secondary);
+            transition: 0.3s;
+            text-decoration: none !important;
+        }
+
+        .site-footer-minimal {
+            background-color: var(--footer-bg);
+            padding: 40px 0;
+            margin-top: 80px;
+            color: white;
+            border-top: 4px solid var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <main class="main-content">
+        <div class="container mt-5 animate__animated animate__fadeIn">
+
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <a href="@Url.Action("Index", "Events")" class="btn-back-hub">
+                    <i class="fa-solid fa-circle-chevron-left fa-xl"></i>
+                    <span style="font-size: 1.1rem;">Back to Event Hub</span>
+                </a>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="mode-badge"><i class="fa-solid fa-compass me-1"></i> EXPLORER</span>
+                    <a href="@Url.Action("Create", "Events")" class="btn-add-event">
+                        <i class="fa-solid fa-plus-circle me-1"></i> Post New Event
+                    </a>
+                </div>
+            </div>
+
+            <div class="mb-5">
+                <h1 class="display-4" style="font-family: 'Outfit'; font-weight: 800; letter-spacing: -2px;">Event Explorer</h1>
+                <p class="text-secondary">Discover and participate in upcoming happenings around Kandy City.</p>
+            </div>
+
+            <div class="mb-5" style="background: white; border-radius: 25px; padding: 25px; border: 1px solid #e2e8f0; box-shadow: 0 10px 30px rgba(0,0,0,0.02);">
+                @using (Html.BeginForm("View", "Events", FormMethod.Get))
+                {
+                    <div class="row g-3">
+                        <div class="col-md-5">
+                            <div class="position-relative">
+                                <i class="fa-solid fa-magnifying-glass position-absolute" style="left: 20px; top: 18px; color: #94a3b8;"></i>
+                                <input type="text" name="search" class="form-control" placeholder="Search events..." style="border-radius: 15px; height: 55px; padding-left: 50px;" value="@Request.QueryString["search"]">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <select name="category" class="form-select" style="border-radius: 15px; height: 55px;">
+                                <option value="">All Categories</option>
+                                @if (ViewBag.CategoryList != null)
+                                {
+                                    foreach (var cat in (IEnumerable<_129_14_KMC.API.Models.Category>)ViewBag.CategoryList)
+                                    {
+                                        <option value="@cat.CategoryName" @(Request.QueryString["category"] == cat.CategoryName ? "selected" : "")>
+                                            @cat.CategoryName
+                                        </option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <button type="submit" class="btn btn-dark w-100" style="border-radius: 15px; height: 55px; font-weight: 700; background: #0f172a;">SEARCH EVENTS</button>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <div class="col">
+                            <div class="event-card-modern animate__animated animate__fadeInUp">
+                                <div class="img-side">
+                                    <div class="date-pill">
+                                        <div style="font-size: 1.1rem; color: var(--primary); line-height: 1;">@item.EventDate.Day</div>
+                                        <div style="font-size: 0.6rem; color: var(--secondary); text-transform: uppercase; margin-top: 2px;">@item.EventDate.ToString("MMM")</div>
+                                    </div>
+
+                                    @{
+                                        string displayImagePath = "https://images.unsplash.com/photo-1511795409834-ef04bbd61622";
+                                        if (!string.IsNullOrEmpty(item.PosterPath))
+                                        {
+                                            displayImagePath = Url.Content("~" + item.PosterPath);
+                                        }
+                                    }
+                                    <img src="@displayImagePath" alt="Poster" onerror="this.onerror=null;this.src='https://via.placeholder.com/320x200?text=No+Image';">
+                                </div>
+
+                                <div class="info-side">
+                                    <div class="mb-2 d-flex justify-content-between align-items-center">
+                                        <span class="badge" style="background: rgba(37, 99, 235, 0.1); color: var(--primary); border-radius: 8px; font-weight: 700; font-size: 0.7rem;">
+                                            @(item.Category != null ? item.Category.CategoryName : "General")
+                                        </span>
+
+                                        @{
+                                            var counts = ViewBag.EventCounts as Dictionary<int, int>;
+                                            int currentCount = (counts != null && counts.ContainsKey(item.EventID)) ? counts[item.EventID] : 0;
+                                        }
+                                        <span id="reg-count-@item.EventID" class="badge" style="background: #000000; color: #ffffff; border-radius: 8px; font-weight: 700; font-size: 0.7rem; transition: transform 0.3s ease;">
+                                            <i class="fa fa-users me-1"></i> <span class="count-val">@currentCount</span>
+                                        </span>
+                                    </div>
+
+                                    <h2 class="event-title-link text-truncate" title="@item.Title">@item.Title</h2>
+                                    <p class="text-secondary" style="font-size: 0.85rem; line-height: 1.5; margin-bottom: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                                        @item.Description
+                                    </p>
+
+                                    <div class="meta-flex">
+                                        <span class="text-truncate"><i class="fa-solid fa-location-dot"></i> @item.Venue</span>
+                                        <span><i class="fa-solid fa-clock"></i> @(DateTime.Today.Add(item.EventTime).ToString("hh:mm tt"))</span>
+                                        <span class="text-truncate"><i class="fa-solid fa-user-tie"></i> @item.OrganizerName</span>
+                                    </div>
+
+                                    <div class="d-flex align-items-center justify-content-between mt-auto pt-3 border-top">
+                                        <a href="@Url.Action("Register", "Events", new { id = item.EventID })" class="btn-main-reg">REGISTER</a>
+
+                                        <div class="d-flex gap-1">
+                                            <a href="@Url.Action("Edit", "Events", new { id = item.EventID })" class="tool-link" title="Edit"><i class="fa-solid fa-pen-to-square"></i></a>
+                                            <a href="@Url.Action("Delete", "Events", new { id = item.EventID })" class="tool-link del text-danger" title="Delete"><i class="fa-solid fa-trash-can"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12 text-center py-5">
+                        <i class="fa-solid fa-calendar-xmark fa-4x mb-3 text-light"></i>
+                        <h3 class="text-secondary">No events found matching your search.</h3>
+                    </div>
+                }
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer-minimal">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                <div style="font-family: 'Outfit'; font-weight: 700; font-size: 1.25rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-landmark-dome text-primary"></i>
+                    <span>KMC EVENT HUB</span>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-center gap-3" style="color: #94a3b8; font-size: 0.8rem;">
+                    <span><i class="fa-solid fa-phone text-primary"></i> +94 812 222 222</span>
+                    <span><i class="fa-solid fa-envelope text-primary"></i> info@kandycity.lk</span>
+                    <span><i class="fa-solid fa-location-dot text-primary"></i> Kandy Municipal Council, Sri Lanka</span>
+                </div>
+            </div>
+
+            <hr style="border-color: rgba(255,255,255,0.1); margin: 25px 0;">
+
+            <div class="text-center" style="color: #64748b; font-size: 0.8rem;">
+                &copy; @DateTime.Now.Year Kandy Municipal Council.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function updateLiveCounts() {
+            $('[id^="reg-count-"]').each(function () {
+                var badge = $(this);
+                var eventId = badge.attr('id').replace('reg-count-', '');
+
+                $.ajax({
+                    url: '@Url.Action("GetCount", "Events")',
+                    type: 'GET',
+                    data: { id: eventId },
+                    success: function (res) {
+                        var countSpan = badge.find('.count-val');
+                        var oldCount = parseInt(countSpan.text());
+                        var newCount = res.count;
+
+                        if (oldCount !== newCount) {
+                            countSpan.text(newCount);
+                            badge.css('transform', 'scale(1.2)');
+                            setTimeout(function () {
+                                badge.css('transform', 'scale(1)');
+                            }, 300);
+                        }
+                    }
+                });
+            });
+        }
+
+        setInterval(updateLiveCounts, 5000);
+    </script>
+</body>
+</html>

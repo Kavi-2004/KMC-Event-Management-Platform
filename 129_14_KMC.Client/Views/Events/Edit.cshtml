@@ -1,0 +1,363 @@
+﻿@model _129_14_KMC.API.Models.Event
+
+@{
+    ViewBag.Title = "Edit Event | KMC Event Hub";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        :root {
+            --brand-primary: #2563eb;
+            --brand-secondary: #4f46e5;
+            --accent-soft: #f0f4ff;
+            --dark-deep: #0f172a;
+            --slate-gray: #64748b;
+            --footer-bg: #020617;
+            --primary-blue: #2563eb;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f8fafc;
+            background-image: radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.05) 0, transparent 50%), radial-gradient(at 50% 0%, rgba(79, 70, 229, 0.05) 0, transparent 50%);
+            color: var(--dark-deep);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-wrapper {
+            flex: 1 0 auto;
+            padding: 20px 15px;
+        }
+
+        .btn-back-hub {
+            color: var(--slate-gray);
+            font-weight: 700;
+            text-decoration: none !important;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .glass-card-premium {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 1);
+            border-radius: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .media-section {
+            background: #fdfdff;
+            padding: 25px;
+            border-right: 1px solid #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .preview-wrapper {
+            width: 100%;
+            max-width: 260px;
+            border-radius: 20px;
+            padding: 8px;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-bottom: 15px;
+        }
+
+        .img-edit-preview {
+            width: 100%;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .btn-upload-aesthetic {
+            background: var(--accent-soft);
+            border: 2px dashed var(--brand-primary);
+            padding: 12px;
+            border-radius: 15px;
+            width: 100%;
+            text-align: center;
+            color: var(--brand-primary);
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .form-section-title {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--brand-primary);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .custom-field-group {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .custom-input {
+            width: 100%;
+            border-radius: 12px;
+            border: 1.5px solid #e2e8f0;
+            padding: 10px 15px 10px 40px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        .verification-box {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 15px;
+        }
+
+        .btn-update-now {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+            color: white !important;
+            border: none;
+            border-radius: 15px;
+            padding: 15px;
+            font-weight: 800;
+            font-size: 1rem;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .site-footer-minimal {
+            background-color: var(--footer-bg);
+            padding: 40px 0;
+            margin-top: 80px;
+            color: white;
+            border-top: 4px solid var(--primary-blue);
+        }
+    </style>
+</head>
+<body>
+
+    <main class="main-wrapper">
+        <div class="container animate__animated animate__fadeIn">
+            <div class="row justify-content-center">
+                <div class="col-xl-10">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3 px-2">
+                        <a href="@Url.Action("View", "Events")" class="btn-back-hub">
+                            <i class="fa-solid fa-circle-chevron-left fa-lg"></i>
+                            <span style="font-size: 1rem;">Back to Event Hub</span>
+                        </a>
+                        <span class="badge rounded-pill px-3 py-2" style="background: rgba(245, 158, 11, 0.15); color: #d97706; font-weight: 800; font-size: 0.75rem;">
+                            <i class="fa-solid fa-pen-to-square me-1"></i> EDITING MODE
+                        </span>
+                    </div>
+
+                    <div class="glass-card-premium">
+                        @using (Html.BeginForm("Edit", "Events", FormMethod.Post, new { enctype = "multipart/form-data", id = "editEventForm" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            @Html.HiddenFor(m => m.EventID)
+                            @Html.HiddenFor(m => m.PosterPath)
+
+                            <div class="row g-0">
+                                @* Media Section *@
+                                <div class="col-lg-5 media-section">
+                                    <div class="text-center mb-3">
+                                        <h5 class="fw-bold" style="font-family: 'Outfit';">Event Poster</h5>
+                                        <p class="small text-muted mb-0">Update your event's visual identity</p>
+                                    </div>
+
+                                    <div class="preview-wrapper">
+                                        <img id="imgPreview" src="@(string.IsNullOrEmpty(Model.PosterPath) ? "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=1000" : Url.Content("~" + Model.PosterPath))" class="img-edit-preview shadow-sm" />
+                                    </div>
+
+                                    <div class="w-100 px-md-2">
+                                        <label for="imgUpload" class="btn-upload-aesthetic">
+                                            <i class="fa-solid fa-camera-rotate mb-1 d-block fa-md"></i>
+                                            <span>Change Cover Photo</span>
+                                            <input type="file" id="imgUpload" name="posterFile" style="display:none" accept="image/*" />
+                                        </label>
+                                    </div>
+                                </div>
+
+                                @* Form Section *@
+                                <div class="col-lg-7 p-4 bg-white">
+                                    <div class="mb-4">
+                                        <h3 style="font-family:'Outfit'; font-weight:800; color: var(--dark-deep); margin-bottom: 5px;">Modify Event</h3>
+                                        <p class="text-secondary small">Update the details for your event at KMC.</p>
+                                    </div>
+
+                                    <div class="form-section-title">General Information</div>
+
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <label class="form-label">Event Heading</label>
+                                            <div class="custom-field-group">
+                                                @Html.TextBoxFor(m => m.Title, new { @class = "custom-input", required = "required" })
+                                                <i class="fa-solid fa-font input-icon"></i>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Category</label>
+                                            <div class="custom-field-group">
+                                                @Html.DropDownList("CategoryID", null, new { @class = "custom-input" })
+                                                <i class="fa-solid fa-layer-group input-icon"></i>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Venue</label>
+                                            <div class="custom-field-group">
+                                                @Html.TextBoxFor(m => m.Venue, new { @class = "custom-input", required = "required" })
+                                                <i class="fa-solid fa-location-dot input-icon"></i>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-section-title mt-2">Date & Time Settings</div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Event Date</label>
+                                            <div class="custom-field-group">
+                                                @Html.TextBoxFor(m => m.EventDate, "{0:yyyy-MM-dd}", new { @class = "custom-input", type = "date", required = "required" })
+                                                <i class="fa-solid fa-calendar-day input-icon"></i>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Starting Time</label>
+                                            <div class="custom-field-group">
+                                                @Html.TextBoxFor(m => m.EventTime, new { @class = "custom-input", type = "time", required = "required" })
+                                                <i class="fa-solid fa-clock input-icon"></i>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label class="form-label">Description</label>
+                                            <div class="custom-field-group">
+                                                @Html.TextAreaFor(m => m.Description, new { @class = "custom-input", rows = "3", style = "min-height: 80px; resize: none; padding-top: 10px;", required = "required" })
+                                                <i class="fa-solid fa-align-left input-icon" style="top: 20px;"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="verification-box shadow-sm mb-3">
+                                        <h6 class="fw-bold mb-2" style="font-size: 0.9rem;"><i class="fa-solid fa-shield-halved text-warning me-2"></i>Security Verification</h6>
+                                        <div class="custom-field-group mb-0">
+                                            <input type="password" name="VerificationKey" class="custom-input" placeholder="Enter Secret Key" required />
+                                            <i class="fa-solid fa-key input-icon"></i>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn-update-now">
+                                        <i class="fa-solid fa-check-circle me-2"></i> Commit & Publish
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer-minimal">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                <div style="font-family: 'Outfit'; font-weight: 700; font-size: 1.25rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-landmark-dome text-primary"></i>
+                    <span>KMC EVENT HUB</span>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-center gap-3" style="color: #94a3b8; font-size: 0.8rem;">
+                    <span><i class="fa-solid fa-phone text-primary"></i> +94 812 222 222</span>
+                    <span><i class="fa-solid fa-envelope text-primary"></i> info@kandycity.lk</span>
+                    <span><i class="fa-solid fa-location-dot text-primary"></i> Kandy Municipal Council, Sri Lanka</span>
+                </div>
+            </div>
+
+            <hr style="border-color: rgba(255,255,255,0.1); margin: 25px 0;">
+
+            <div class="text-center" style="color: #64748b; font-size: 0.8rem;">
+                &copy; @DateTime.Now.Year Kandy Municipal Council.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.getElementById('imgUpload').onchange = evt => {
+            const [file] = evt.target.files;
+            if (file) { document.getElementById('imgPreview').src = URL.createObjectURL(file); }
+        }
+
+        $('#editEventForm').on('submit', function (e) {
+            e.preventDefault();
+            Swal.fire({ title: 'Updating...', text: 'Saving event data.', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
+
+            var formData = new FormData(this);
+            $.ajax({
+                url: this.action,
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (data) {
+                    if (data.success) {
+                        Swal.fire({ icon: 'success', title: 'Success!', text: 'Event updated successfully.' }).then(() => {
+                            window.location.href = '@Url.Action("View", "Events")';
+                        });
+                    } else {
+                        Swal.fire({ icon: 'error', title: 'Failed', text: data.message });
+                    }
+                },
+                error: function () {
+                    Swal.fire({ icon: 'error', title: 'Error', text: 'Something went wrong.' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

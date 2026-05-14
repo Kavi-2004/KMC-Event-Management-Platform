@@ -1,0 +1,285 @@
+﻿@model _129_14_KMC.API.Models.Event
+@{
+    ViewBag.Title = "Remove Event | KMC Discovery Hub";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-danger: #ef4444;
+            --brand-warning: #f59e0b;
+            --brand-primary: #4f46e5;
+            --surface-bg: #fff1f2;
+            --primary: #2563eb;
+            --footer-bg: #020617;
+            --primary-blue: #2563eb; 
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--surface-bg);
+            color: #1e293b;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content {
+            flex: 1 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 0;
+        }
+
+        .btn-back-hub {
+            color: #64748b;
+            font-weight: 700;
+            text-decoration: none !important;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+            .btn-back-hub:hover {
+                color: var(--brand-primary);
+                transform: translateX(-5px);
+            }
+
+        .delete-card-premium {
+            background: white;
+            border-radius: 35px;
+            padding: 35px;
+            box-shadow: 0 40px 100px -20px rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            position: relative;
+            width: 100%;
+        }
+
+        .warning-icon-orbit {
+            width: 80px;
+            height: 80px;
+            background: #fef2f2;
+            border: 4px solid #fee2e2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--brand-danger);
+        }
+
+        .event-preview-strip {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 12px;
+            border-left: 5px solid var(--brand-danger);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            text-align: left;
+        }
+
+        .delete-event-poster {
+            width: 65px;
+            height: 65px;
+            border-radius: 15px;
+            object-fit: cover;
+            margin-right: 15px;
+            border: 3px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .custom-input {
+            width: 100%;
+            border-radius: 15px;
+            border: 2px solid #f1f5f9;
+            background: #f8fafc;
+            padding: 12px 20px 12px 45px;
+            transition: 0.3s;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+            .custom-input:focus {
+                border-color: var(--brand-danger);
+                outline: none;
+                box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.1);
+                background: white;
+            }
+
+        .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+
+        .btn-delete-final {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            color: white !important;
+            border: none;
+            border-radius: 18px;
+            padding: 15px;
+            font-weight: 800;
+            width: 100%;
+            box-shadow: 0 10px 25px rgba(239, 68, 68, 0.25);
+            transition: 0.3s;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+            .btn-delete-final:hover {
+                transform: translateY(-2px);
+                filter: brightness(1.1);
+                box-shadow: 0 15px 35px rgba(239, 68, 68, 0.35);
+            }
+
+        .site-footer-minimal {
+            background-color: var(--footer-bg);
+            padding: 40px 0;
+            margin-top: 80px;
+            color: white;
+            border-top: 4px solid var(--primary-blue);
+        }
+    </style>
+</head>
+<body>
+
+    <main class="main-content">
+        <div class="container animate__animated animate__fadeIn">
+            <div class="row justify-content-center">
+                <div class="col-lg-5 col-md-7 col-sm-10">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <a href="@Url.Action("View", "Events")" class="btn-back-hub">
+                            <i class="fa-solid fa-circle-chevron-left fa-lg me-2"></i> Back to Event Hub
+                        </a>
+                        <span class="badge rounded-pill px-3 py-2" style="background: rgba(239, 68, 68, 0.1); color: var(--brand-danger); font-weight: 800; font-size: 0.7rem;">
+                            <i class="fa-solid fa-triangle-exclamation me-1"></i> DANGER ZONE
+                        </span>
+                    </div>
+
+                    <div class="delete-card-premium text-center">
+                        <div class="warning-icon-orbit animate__animated animate__pulse animate__infinite">
+                            <i class="fa-solid fa-trash-can fa-2x"></i>
+                        </div>
+
+                        <h3 class="font-weight-bold mb-2" style="font-family: 'Outfit', sans-serif; letter-spacing: -1px;">Are you sure?</h3>
+                        <p class="text-muted mb-4 small">You are about to permanently remove this event. This action is irreversible.</p>
+
+                        <div class="event-preview-strip">
+                            <img src="@(string.IsNullOrEmpty(Model.PosterPath) ? "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4" : Url.Content("~" + Model.PosterPath))"
+                                 class="delete-event-poster"
+                                 onerror="this.src='https://images.unsplash.com/photo-1501281668745-f7f57925c3b4'" />
+                            <div class="text-truncate">
+                                <h6 class="font-weight-bold mb-1 text-truncate">@Model.Title</h6>
+                                <p class="small text-muted mb-0">
+                                    <i class="fa-solid fa-calendar me-1"></i> @Model.EventDate.ToString("MMM dd, yyyy")
+                                </p>
+                            </div>
+                        </div>
+
+                        <form id="deleteForm">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="EventID" value="@Model.EventID" />
+
+                            <div class="text-start mb-4">
+                                <label class="small font-weight-bold text-muted text-uppercase ms-2" style="font-size: 0.65rem;">Verification Key</label>
+                                <div class="position-relative mt-1">
+                                    <input type="password" name="inputKey" id="inputKey" class="custom-input" placeholder="Enter Secret Key..." required />
+                                    <i class="fa-solid fa-key input-icon"></i>
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="confirmDeletion()" class="btn-delete-final">
+                                <i class="fa-solid fa-circle-check me-2"></i> PERMANENTLY DELETE
+                            </button>
+                        </form>
+                    </div>
+
+                    <p class="text-center mt-3 small text-muted" style="font-size: 0.75rem;">
+                        Need help? Contact KMC IT Support.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer-minimal">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                <div style="font-family: 'Outfit'; font-weight: 700; font-size: 1.25rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-landmark-dome text-primary"></i>
+                    <span>KMC EVENT HUB</span>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-center gap-3" style="color: #94a3b8; font-size: 0.8rem;">
+                    <span><i class="fa-solid fa-phone text-primary"></i> +94 812 222 222</span>
+                    <span><i class="fa-solid fa-envelope text-primary"></i> info@kandycity.lk</span>
+                    <span><i class="fa-solid fa-location-dot text-primary"></i> Kandy Municipal Council, Sri Lanka</span>
+                </div>
+            </div>
+
+            <hr style="border-color: rgba(255,255,255,0.1); margin: 25px 0;">
+
+            <div class="text-center" style="color: #64748b; font-size: 0.8rem;">
+                &copy; @DateTime.Now.Year Kandy Municipal Council.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function confirmDeletion() {
+            var key = $('#inputKey').val();
+            if (!key) {
+                Swal.fire('Required', 'Please enter the secret key.', 'warning');
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("Delete", "Events")',
+                type: 'POST',
+                data: $('#deleteForm').serialize(),
+                success: function (response) {
+                    if (response.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Deleted!',
+                            text: response.message,
+                            confirmButtonColor: '#2563eb'
+                        }).then(() => {
+                            window.location.href = '@Url.Action("View", "Events")';
+                        });
+                    } else {
+                        Swal.fire({ icon: 'error', title: 'Failed', text: response.message, confirmButtonColor: '#ef4444' });
+                    }
+                },
+                error: function () {
+                    Swal.fire('Error', 'Something went wrong.', 'error');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

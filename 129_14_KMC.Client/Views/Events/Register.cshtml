@@ -1,0 +1,327 @@
+﻿@model _129_14_KMC.API.Models.Event
+@{
+    ViewBag.Title = "Join Event | KMC Discovery Hub";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --reg-primary: #10b981;
+            --primary-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            --success-gradient: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            --dark: #0f172a;
+            --secondary: #64748b;
+            --footer-bg: #020617;
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --primary-blue: #2563eb; 
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top right, #eff6ff, #ffffff, #f0fdf4);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-wrapper {
+            flex: 1 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+        }
+
+        .btn-back-hub {
+            color: var(--secondary);
+            font-weight: 700;
+            text-decoration: none !important;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .btn-back-hub:hover {
+                color: var(--primary);
+                transform: translateX(-5px);
+            }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 35px;
+            box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+        }
+
+        .event-info-panel {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 20px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .custom-input-lg {
+            height: 52px;
+            padding-left: 50px !important;
+            border-radius: 15px !important;
+            border: 2px solid #e2e8f0 !important;
+            width: 100%;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+            .custom-input-lg:focus {
+                border-color: var(--primary) !important;
+                box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.1) !important;
+                outline: none;
+            }
+
+        .input-group-custom {
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+            .input-group-custom i {
+                position: absolute;
+                left: 18px;
+                top: 42px;
+                color: var(--secondary);
+                font-size: 1.1rem;
+            }
+
+        .btn-complete-reg {
+            background: var(--success-gradient);
+            color: white !important;
+            border: none;
+            border-radius: 18px;
+            padding: 15px;
+            font-weight: 800;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);
+            transition: 0.4s;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+            .btn-complete-reg:hover:not(:disabled) {
+                transform: translateY(-2px);
+                box-shadow: 0 15px 30px rgba(16, 185, 129, 0.3);
+            }
+
+        #loadingOverlay {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.85);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            border-radius: 35px;
+        }
+
+        .site-footer-minimal {
+            background-color: var(--footer-bg);
+            padding: 40px 0;
+            margin-top: 80px;
+            color: white;
+            border-top: 4px solid var(--primary-blue);
+        }
+    </style>
+</head>
+<body>
+
+    <main class="main-wrapper">
+        <div class="container animate__animated animate__fadeIn">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 col-xl-8">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3 px-2">
+                        <a href="@Url.Action("View", "Events")" class="btn-back-hub">
+                            <i class="fa-solid fa-circle-chevron-left fa-lg"></i>
+                            <span style="font-size: 1rem;">Back to Event Hub</span>
+                        </a>
+
+                        <span class="badge rounded-pill px-3 py-2" style="background: rgba(16, 185, 129, 0.15); color: var(--reg-primary); font-weight: 800; font-size: 0.7rem;">
+                            <i class="fa-solid fa-ticket me-1"></i> REGISTRATION MODE
+                        </span>
+                    </div>
+
+                    <div class="glass-card">
+                        <div id="loadingOverlay">
+                            <div class="text-center">
+                                <i class="fa-solid fa-circle-notch fa-spin fa-3x text-primary mb-3"></i>
+                                <h5 class="fw-bold">Processing...</h5>
+                            </div>
+                        </div>
+
+                        <div class="row g-0">
+                            <div class="col-lg-5 p-4" style="background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);">
+                                <img src="@(string.IsNullOrEmpty(Model.PosterPath) ? "https://images.unsplash.com/photo-1492684223066-81342ee5ff30" : Url.Content("~" + Model.PosterPath))"
+                                     class="img-fluid shadow-sm mb-3" style="border-radius:20px; width:100%; border: 3px solid white; height: 220px; object-fit: cover;" />
+
+                                <div class="event-info-panel">
+                                    <span class="badge mb-2" style="background: var(--primary-gradient); color:white; border-radius:6px; font-size: 0.7rem;">@(Model.Category != null ? Model.Category.CategoryName : "Event")</span>
+                                    <h4 style="font-family:'Outfit'; font-weight:800; margin-bottom:10px;">@Model.Title</h4>
+
+                                    <div class="d-flex flex-column gap-2 mt-3" style="font-size: 0.9rem;">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fa-solid fa-calendar-day text-primary me-2"></i>
+                                            <span class="fw-bold">@Model.EventDate.ToString("MMM dd, yyyy")</span>
+                                        </div>
+                                        <div class="d-flex align-items-center">
+                                            <i class="fa-solid fa-clock text-warning me-2"></i>
+                                            <span class="fw-bold">@(DateTime.Today.Add(Model.EventTime).ToString("hh:mm tt"))</span>
+                                        </div>
+                                        <div class="d-flex align-items-center">
+                                            <i class="fa-solid fa-location-dot text-danger me-2"></i>
+                                            <span class="text-muted text-truncate">@Model.Venue</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-7 p-4 bg-white">
+                                <h2 style="font-family:'Outfit'; font-weight:800;" class="mb-1">Join the Event</h2>
+                                <p class="text-secondary mb-4 small">Provide your details to reserve your pass.</p>
+
+                                <form id="registrationForm">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="EventID" value="@Model.EventID" />
+
+                                    <div class="input-group-custom">
+                                        <label class="small fw-bold text-muted mb-1 d-block ms-1">FULL NAME</label>
+                                        <input type="text" name="ParticipantName" id="pName" class="custom-input-lg" placeholder="e.g. John Doe" required />
+                                        <i class="fa-solid fa-user-circle"></i>
+                                    </div>
+
+                                    <div class="input-group-custom">
+                                        <label class="small fw-bold text-muted mb-1 d-block ms-1">EMAIL ADDRESS</label>
+                                        <input type="email" name="ParticipantEmail" id="pEmail" class="custom-input-lg" placeholder="john@example.com" required />
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+
+                                    <div class="input-group-custom">
+                                        <label class="small fw-bold text-muted mb-1 d-block ms-1">PHONE NUMBER</label>
+                                        <input type="tel" name="ParticipantPhone" id="pPhone" class="custom-input-lg" placeholder="07XXXXXXXX" pattern="[0-9]{10}" required />
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+
+                                    <div class="pt-2">
+                                        <button type="submit" class="btn-complete-reg" id="btnSubmit">
+                                            <span id="btnText">COMPLETE REGISTRATION</span>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                        </button>
+                                    </div>
+
+                                    <div class="mt-3 p-2 rounded-pill text-center" style="background: #f1f5f9; font-size: 0.75rem; color: var(--secondary);">
+                                        <i class="fa-solid fa-shield-halved me-1 text-primary"></i>
+                                        Verified by Kandy Municipal Council
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer-minimal">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                <div style="font-family: 'Outfit'; font-weight: 700; font-size: 1.25rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-landmark-dome text-primary"></i>
+                    <span>KMC EVENT HUB</span>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-center gap-3" style="color: #94a3b8; font-size: 0.8rem;">
+                    <span><i class="fa-solid fa-phone text-primary"></i> +94 812 222 222</span>
+                    <span><i class="fa-solid fa-envelope text-primary"></i> info@kandycity.lk</span>
+                    <span><i class="fa-solid fa-location-dot text-primary"></i> Kandy Municipal Council, Sri Lanka</span>
+                </div>
+            </div>
+
+            <hr style="border-color: rgba(255,255,255,0.1); margin: 25px 0;">
+
+            <div class="text-center" style="color: #64748b; font-size: 0.8rem;">
+                &copy; @DateTime.Now.Year Kandy Municipal Council.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        $(document).ready(function () {
+            $('#registrationForm').on('submit', function (e) {
+                e.preventDefault();
+                const btn = $('#btnSubmit');
+                const overlay = $('#loadingOverlay');
+                overlay.css('display', 'flex');
+                btn.prop('disabled', true);
+
+                $.ajax({
+                    url: '@Url.Action("Register", "Events")',
+                    type: 'POST',
+                    data: $(this).serialize(),
+                    success: function (response) {
+                        if (response.success === true) {
+                            Swal.fire({
+                                title: 'Joined Successfully!',
+                                text: 'You have successfully reserved your pass!',
+                                icon: 'success',
+                                confirmButtonColor: '#10b981'
+                            }).then(() => {
+                                window.location.href = '@Url.Action("Index", "Events")';
+                            });
+                        } else {
+                            Swal.fire({
+                                title: 'Registration Failed',
+                                text: response.message || 'Please check your information and try again.',
+                                icon: 'error',
+                                confirmButtonColor: '#ef4444'
+                            });
+                        }
+                    },
+                    error: function () {
+                        Swal.fire('Error', 'Could not connect to server.', 'error');
+                    },
+                    complete: function () {
+                        overlay.hide();
+                        btn.prop('disabled', false);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
